@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<title>Lava Rápido Flex</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Lava Rápido Flex na Vila Menck, Osasco: lavagem completa, higienização, troca de óleo e leva e traz. Seg a sáb, 8h às 17h. WhatsApp (11) 99528-9734.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/logo.png">
+<style>
+/* VOICE occasion: site de bairro com cara de marca
+   IDEA o pátio do lava-rápido: água azul, espuma branca, faixa amarela de sinalização
+   PICTURE fotos reais do galpão em molduras inclinadas sobre o azul, com onda de espuma
+   COLOUR azul elétrico domina, ciano apoia, amarelo de faixa marca ação
+   TYPE Archivo 900 + Archivo
+   LAYOUT laptop: texto à esquerda, fotos sobrepostas à direita; celular: título, fotos, botões */
+:root{color-scheme:light dark;--blue:#0047ff;--cyan:#00c2ff;--yel:#ffd400;--navy:#0b1430;--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#0b1430,#eef3ff);--mut:light-dark(#465170,#a9b6d6);--soft:light-dark(#eaf4ff,#111d42);--line:light-dark(#d5e2f5,#22305c);--card:light-dark(#fff,#121f47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
+h3{font-size:21px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:60ch;margin:0 0 36px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.y{background:var(--yel);color:var(--navy)}
+.o{border:2px solid currentColor}
+.ph{background:repeating-linear-gradient(-45deg,#fff3b0 0 8px,#ffe873 8px 16px);color:#3d3000;border:2px dashed #c9a400;border-radius:6px;padding:1px 7px;font-weight:700;font-size:.9em;white-space:nowrap}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+nav .in{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;white-space:nowrap;color:#fff}
+.logo .emb{width:44px;height:44px;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm small{font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bfe9ff}
+.wm b{font:italic 900 27px Archivo,sans-serif;letter-spacing:-.01em;color:var(--yel);margin-top:1px}
+footer .logo{margin:0 0 14px}
+nav .links{display:flex;gap:22px;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1}
+nav .btn{min-height:42px;padding:8px 16px;font-size:15px}
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(90px,10vw,140px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{font:700 16px 'Archivo Narrow',sans-serif;color:var(--yel);margin:0 0 14px}
+.hero h1{font-size:clamp(52px,8.4vw,108px);line-height:.92}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:34ch;margin:22px 0 28px;color:#e3ecff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stars{display:flex;align-items:center;gap:12px;margin-top:28px;font-weight:600;color:#e3ecff;flex-wrap:wrap}
+.stars span{color:var(--yel);font-size:22px;letter-spacing:2px}
+.stars strong{color:#fff;font-size:22px;font-weight:900}
+.pics{position:relative;height:clamp(380px,44vw,560px)}
+.pics figure{position:absolute;margin:0;background:#fff;padding:8px;border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,10,60,.6)}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.p1{width:62%;height:88%;left:0;top:4%;transform:rotate(-3deg)}
+.p2{width:50%;height:62%;right:0;top:0;transform:rotate(4deg)}
+.p3{width:44%;height:38%;right:6%;bottom:0;transform:rotate(-2deg);background:var(--yel)!important}
+.foam{position:absolute;left:0;right:0;bottom:-1px;height:clamp(60px,8vw,110px);width:100%}
+.bubble{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.05) 60%)}
+/* faixa */
+.strip{background:var(--yel);color:var(--navy);padding-block:16px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(11,20,48,.06) 22px 44px)}
+.strip .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 28px;font-weight:800}
+.strip div{display:flex;align-items:center;gap:10px}
+.strip svg{width:22px;height:22px;flex:none}
+/* serviços */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:16px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.s .ic{width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--blue);margin-bottom:6px}
+:root[data-theme=dark] .s .ic{color:var(--cyan)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .s .ic{color:var(--cyan)}}
+.s .ic svg{width:28px;height:28px}
+.s p{margin:0;color:var(--mut);font-size:16px}
+.s .pr{margin-top:auto;padding-top:10px;font-size:15px;font-weight:600}
+@media(min-width:1000px){.svc{grid-template-columns:repeat(4,minmax(0,1fr))}.s.hl{grid-column:span 2}}
+.s.hl{background:var(--blue);color:#fff;border-color:var(--blue)}
+.s.hl p{color:#e3ecff}.s.hl .ic{background:rgba(255,255,255,.15);color:#fff}
+/* mecânica */
+.mec{background:var(--navy);color:#fff}
+.mec .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mec .sub{color:#b9c6e6}
+.mec ul{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+.mec li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.mec li::before{content:"";width:22px;height:22px;flex:none;margin-top:2px;border-radius:50%;background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%230b1430' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.duo img:last-child{margin-top:40px}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:n}
+.st{border-top:4px solid var(--blue);padding-top:18px}
+.st .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--navy);font-weight:900;font-size:20px;margin-bottom:12px}
+.st p{margin:6px 0 0;color:var(--mut)}
+/* galeria */
+.gal{background:var(--soft)}
+.ghead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.ghead h2{margin:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font:900 20px Archivo,sans-serif}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.track figure{flex:0 0 clamp(240px,28vw,340px);margin:0;scroll-snap-align:start}
+.track img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.track figcaption{font-size:15px;color:var(--mut);margin-top:8px}
+/* local */
+.loc .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.hours{width:100%;border-collapse:collapse;font-size:17px;margin-bottom:22px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card dl{margin:0;display:grid;gap:16px}
+.card dt{font-size:14px;color:var(--mut);font-weight:600}
+.card dd{margin:2px 0 0;font-size:19px;font-weight:800}
+.night{border-radius:16px;overflow:hidden;margin-top:18px;position:relative}
+.night img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 35%}
+.night span{position:absolute;left:12px;bottom:12px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;padding:6px 10px;border-radius:8px}
+/* cta */
+.cta{background:var(--blue);color:#fff;text-align:left}
+.cta .in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0;max-width:16ch}
+footer{background:var(--navy);color:#b9c6e6;font-size:15px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+footer .in{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
+footer b{color:#fff}
+footer .dev{border-top:1px solid #22305c;margin-top:18px;padding-top:18px;align-items:center}
+.devl{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.devl a{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.devl a:hover{color:var(--yel)}
+.devl svg{width:20px;height:20px}
+.note{font-size:14px;color:var(--mut);margin-top:22px}
+@media(max-width:900px){nav .links{display:none}}
+@media(max-width:800px){.hero .in,.mec .in,.loc .in{grid-template-columns:minmax(0,1fr)}.pics{height:400px;order:0}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .btn span{display:none}.hero h1{font-size:clamp(48px,15vw,72px)}.pics{height:330px}.ctas .btn{flex:1 1 100%;justify-content:center}.duo img:last-child{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+<symbol id="emb" viewBox="0 0 48 48"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset="1" stop-color="#0047ff"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="12" fill="url(#eg)" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="35" cy="11" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="40.5" cy="17" r="2" fill="#fff"/><circle cx="29.5" cy="8" r="1.5" fill="#fff" opacity=".8"/><path d="M6 30.5v-3.2l5.5-1.6 5.2-5.6c.6-.6 1.4-1 2.3-1h9.3c.9 0 1.7.4 2.3 1l4.8 5 4.9 1.2c1 .3 1.7 1.2 1.7 2.2v2z" fill="#fff"/><path d="M18.5 21.5h4.7v4h-8.2zM25.3 21.5h3.4l3.6 4h-7z" fill="#0047ff" opacity=".55"/><circle cx="14.5" cy="31" r="4.2" fill="#0b1430" stroke="#fff" stroke-width="1.8"/><circle cx="33.5" cy="31" r="4.2" fill="#0b1430" stroke="#fff" stroke-width="1.8"/><path d="M5 40c9-3.5 29-3.5 38 0" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="drop" viewBox="0 0 32 32"><path d="M16 3C16 3 6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3Z" fill="#00c2ff"/><path d="M11 21a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9 7.1 14l-5-4.8 6.9-.9Z"/></symbol>
+</svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#topo" aria-label="Lava Rápido Flex"><svg class="emb"><use href="#emb"/></svg><span class="wm"><small>Lava Rápido</small><b>FLEX</b></span></a>
+    <div class="links"><a href="#servicos">Serviços</a><a href="#levaetraz">Leva e traz</a><a href="#fotos">Fotos</a><a href="#local">Como chegar</a></div>
+    <a class="btn y" href="https://wa.me/5511995289734"><svg><use href="#wa"/></svg><span>WhatsApp</span></a>
+  </div>
+</nav>
+
+<header class="hero band" id="topo">
+  <i class="bubble" style="width:90px;height:90px;left:46%;top:8%"></i>
+  <i class="bubble" style="width:40px;height:40px;left:52%;top:30%"></i>
+  <i class="bubble" style="width:60px;height:60px;left:3%;bottom:18%"></i>
+  <div class="in">
+    <div>
+      <p class="kicker">Vila Menck, Osasco</p>
+      <h1>Lava Rápido Flex</h1>
+      <p class="lead">Lavagem completa, higienização e troca de óleo, com leva e traz na Vila Menck. Seu carro sai limpo por fora, por dentro e por baixo.</p>
+      <div class="ctas">
+        <a class="btn y" href="https://wa.me/5511995289734"><svg><use href="#wa"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn o" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="stars"><span>★★★★★</span><strong>5,0</strong> com 7 avaliações no Google</div>
+    </div>
+    <div class="pics">
+      <figure class="p1"><img src="img/espuma.jpg" alt="Honda Civic coberto de espuma dentro do galpão"></figure>
+      <figure class="p2"><img src="img/lavagem-civic.jpg" alt="Lavador enxaguando um Civic com lavadora de alta pressão"></figure>
+      <figure class="p3"><img src="img/brilho.jpg" alt="Frente de um Civic verde brilhando depois da lavagem"></figure>
+    </div>
+  </div>
+  <svg class="foam" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C60 20 120 20 180 50 S300 90 360 55 S480 15 540 45 S660 85 720 50 S840 15 900 48 S1020 88 1080 52 S1200 18 1260 46 S1380 80 1440 50 V110 H0Z" fill="#00c2ff" opacity=".5"/>
+    <path d="M0 78 C80 48 140 52 200 72 S320 100 400 76 S520 44 600 66 S720 98 800 74 S920 46 1000 68 S1120 98 1200 74 S1340 50 1440 70 V110 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<div class="strip">
+  <div class="in">
+    <div><svg><use href="#clock"/></svg>Seg a sáb, das 08:00 às 17:00</div>
+    <div><svg><use href="#pin"/></svg>R. Júlio Dantas, 88 · Vila Menck</div>
+    <div><svg><use href="#phone"/></svg>(11) 99528-9734</div>
+  </div>
+</div>
+
+<section class="band" id="servicos">
+  <div class="in">
+    <h2>Serviços</h2>
+    <p class="sub">Do banho rápido ao cuidado completo, feito à mão por quem conhece cada carro que entra no galpão.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="mec band" id="levaetraz">
+  <div class="in">
+    <div>
+      <h2>Leva e traz na Vila Menck</h2>
+      <p class="sub">Sem tempo de passar aqui? A gente busca o seu carro, cuida dele e devolve na sua porta.</p>
+      <ul>
+        <li>Busca e entrega em toda a Vila Menck</li>
+        <li>Horário combinado pelo WhatsApp</li>
+        <li>Você só recebe o carro pronto</li>
+        <li>Valores combinados pelo WhatsApp</li>
+      </ul>
+      <a class="btn y" href="https://wa.me/5511995289734"><svg><use href="#wa"/></svg>Pedir leva e traz</a>
+    </div>
+    <div class="duo">
+      <img src="img/utilitario.jpg" alt="Utilitário branco sendo lavado no galpão">
+      <img src="img/mecanica-suv.jpg" alt="SUV com capô aberto no galpão">
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Como funciona</h2>
+    <p class="sub">Sem fila e sem surpresa no preço.</p>
+    <div class="steps">
+      <div class="st"><span class="n">1</span><h3>Chame no WhatsApp</h3><p>Diga o carro e o serviço. A gente passa o valor e o melhor horário.</p></div>
+      <div class="st"><span class="n">2</span><h3>Traga ou peça o leva e traz</h3><p>Na R. Júlio Dantas, 88, ou buscamos o carro na Vila Menck.</p></div>
+      <div class="st"><span class="n">3</span><h3>Retire brilhando</h3><p>Avisamos quando estiver pronto para você buscar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal band" id="fotos">
+  <div class="in">
+    <div class="ghead"><h2>Direto do galpão</h2><div class="arrows"><button id="prev" aria-label="Foto anterior">←</button><button id="next" aria-label="Próxima foto">→</button></div></div>
+    <div class="track" id="track" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="loc band" id="local">
+  <div class="in">
+    <div>
+      <h2>Horário e endereço</h2>
+      <p class="sub">Fica na Vila Menck, em Osasco.</p>
+      <table class="hours">
+        <tr><td>Segunda a sábado</td><td>08:00 às 17:00</td></tr>
+        <tr><td>Domingo</td><td>Fechado</td></tr>
+      </table>
+      <a class="btn y" href="https://www.google.com/maps/search/?api=1&query=Lava+r%C3%A1pido+flex+R.+J%C3%BAlio+Dantas+88+Vila+Menck+Osasco">Abrir no Google Maps</a>
+    </div>
+    <div>
+      <div class="card"><dl>
+        <div><dt>Endereço</dt><dd>R. Júlio Dantas, 88 · Vila Menck, Osasco-SP</dd></div>
+        <div><dt>Telefone e WhatsApp</dt><dd>(11) 99528-9734</dd></div>
+        <div><dt>Formas de pagamento</dt><dd>Pix, cartão e dinheiro</dd></div>
+      </dl></div>
+      <div class="night"><img src="img/fachada-noite.jpg" alt="Fachada do Lava Rápido Flex à noite com carros na rua"><span>A fachada à noite</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="in">
+    <h2>Seu carro merece esse brilho hoje.</h2>
+    <a class="btn y" href="https://wa.me/5511995289734"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span><a class="logo" href="#topo" aria-label="Lava Rápido Flex"><svg class="emb"><use href="#emb"/></svg><span class="wm"><small>Lava Rápido</small><b>FLEX</b></span></a>R. Júlio Dantas, 88, Vila Menck, Osasco-SP · (11) 99528-9734</span>
+    <span>O lava-rápido que inspirou o <b>FlexWash</b>.</span>
+  </div>
+  <div class="in dev">
+    <span>Site e sistema FlexWash desenvolvidos por <b>Gustavo Melo</b></span>
+    <span class="devl"><a href="https://github.com/Gumelo023"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>github.com/Gumelo023</a> <a href="https://wa.me/5511988491368"><svg><use href="#wa"/></svg>(11) 98849-1368</a> <a href="https://www.linkedin.com/in/gustavo-melo27"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 8.5h3V21H3ZM9 8.5h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.2 0 3.8 2.1 3.8 4.8V21h-3v-7c0-1.5-.3-2.8-1.9-2.8-1.6 0-2.1 1.2-2.1 2.7V21H9Z"/></svg>LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const I={
+ drop:'<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z" fill="none" stroke="currentColor" stroke-width="2"/>',
+ car:'<path d="M3 15v-3l2-5h14l2 5v3M3 15h18v3H3Z M7 18v2M17 18v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="13" r="1.2" fill="currentColor"/><circle cx="16.5" cy="13" r="1.2" fill="currentColor"/>',
+ engine:'<path d="M4 9h3l2-2h5v2h3l2 2v6h-2v2H9l-2-2H4Z M2 11v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ under:'<path d="M3 8h18l-2 4H5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 16l2 3M12 15v4M18 16l-2 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ seat:'<path d="M8 3h5l1 9h4l1 6H7Z M9 21v-3M17 21v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ shine:'<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ route:'<circle cx="5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 3a3 3 0 0 0-3 3c0 2.2 3 5 3 5s3-2.8 3-5a3 3 0 0 0-3-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 2.5"/>',
+ oil:'<path d="M3 10h9l3-3 6 3-6 6H3Z M18 15s-2 2.5-2 4a2 2 0 0 0 4 0c0-1.5-2-4-2-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+};
+const S=[
+ ['car','Lavagem completa','Carroceria, rodas, pneus, vidros e aspiração interna.',1],
+ ['drop','Ducha','Enxágue rápido com espuma para tirar a sujeira do dia a dia.'],
+ ['engine','Lavagem de motor','Limpeza cuidadosa do cofre do motor, sem encharcar a parte elétrica.'],
+ ['under','Lavagem por baixo','Tira barro e areia do assoalho e da suspensão.'],
+ ['seat','Higienização interna','Bancos, carpetes e forros limpos e sem cheiro.'],
+ ['oil','Troca de óleo','Óleo e filtro trocados enquanto o carro é lavado.'],
+ ['route','Leva e traz','Buscamos e devolvemos seu carro na Vila Menck.']
+];
+document.getElementById('svc').innerHTML=S.map(s=>`<div class="s${s[3]?' hl':''}"><div class="ic"><svg viewBox="0 0 24 24">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><div class="pr">Valor: consulte pelo WhatsApp</div></div>`).join('');
+const G=[['espuma','Espuma pra soltar toda a sujeira'],['lavagem-civic','Enxágue na alta pressão'],['brilho','Pronto pra entregar'],['mecanica-suv','Troca de óleo com o capô aberto'],['mecanica-fox','Limpeza por baixo'],['utilitario','Utilitários também'],['fachada-noite','A rua do Flex à noite']];
+const t=document.getElementById('track');
+t.innerHTML=G.map(g=>`<figure><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
+const step=d=>{const f=t.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:300;t.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+
+</body>
+</html>
