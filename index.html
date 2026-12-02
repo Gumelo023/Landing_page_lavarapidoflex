@@ -176,9 +176,9 @@ footer .dev{border-top:1px solid #22305c;margin-top:18px;padding-top:18px;align-
       <div class="stars"><span>★★★★★</span><strong>5,0</strong> com 7 avaliações no Google</div>
     </div>
     <div class="pics">
-      <figure class="p1"><img src="img/espuma.jpg" alt="Honda Civic coberto de espuma dentro do galpão"></figure>
+      <figure class="p1"><img src="img/suv-espuma.jpg" alt="SUV branco coberto de espuma dentro do galpão"></figure>
       <figure class="p2"><img src="img/lavagem-civic.jpg" alt="Lavador enxaguando um Civic com lavadora de alta pressão"></figure>
-      <figure class="p3"><img src="img/brilho.jpg" alt="Frente de um Civic verde brilhando depois da lavagem"></figure>
+      <figure class="p3"><img src="img/hb20-brilho.jpg" alt="Hatch cinza com o céu refletido na lataria depois da lavagem"></figure>
     </div>
   </div>
   <svg class="foam" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
@@ -198,7 +198,7 @@ footer .dev{border-top:1px solid #22305c;margin-top:18px;padding-top:18px;align-
 <section class="band" id="servicos">
   <div class="in">
     <h2>Serviços</h2>
-    <p class="sub">Do banho rápido ao cuidado completo, feito à mão por quem conhece cada carro que entra no galpão.</p>
+    <p class="sub">Do banho rápido ao cuidado completo, em carros, vans e caminhões, feito à mão por quem conhece cada veículo que entra no galpão.</p>
     <div class="svc" id="svc"></div>
   </div>
 </section>
@@ -217,8 +217,8 @@ footer .dev{border-top:1px solid #22305c;margin-top:18px;padding-top:18px;align-
       <a class="btn y" href="https://wa.me/5511995289734"><svg><use href="#wa"/></svg>Pedir leva e traz</a>
     </div>
     <div class="duo">
-      <img src="img/utilitario.jpg" alt="Utilitário branco sendo lavado no galpão">
-      <img src="img/mecanica-suv.jpg" alt="SUV com capô aberto no galpão">
+      <img src="img/porsche-lavagem.jpg" alt="SUV azul molhado no galpão durante a lavagem">
+      <img src="img/iveco.jpg" alt="Caminhão baú sendo lavado no galpão">
     </div>
   </div>
 </section>
@@ -304,7 +304,7 @@ const S=[
  ['route','Leva e traz','Buscamos e devolvemos seu carro na Vila Menck.']
 ];
 document.getElementById('svc').innerHTML=S.map(s=>`<div class="s${s[3]?' hl':''}"><div class="ic"><svg viewBox="0 0 24 24">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><div class="pr">Valor: consulte pelo WhatsApp</div></div>`).join('');
-const G=[['espuma','Espuma pra soltar toda a sujeira'],['lavagem-civic','Enxágue na alta pressão'],['brilho','Pronto pra entregar'],['mecanica-suv','Troca de óleo com o capô aberto'],['mecanica-fox','Limpeza por baixo'],['utilitario','Utilitários também'],['fachada-noite','A rua do Flex à noite']];
+const G=[['espuma','Espuma pra soltar toda a sujeira'],['porsche-lavagem','Enxágue caprichado'],['lavagem-civic','Alta pressão na traseira'],['hb20-brilho','Lataria espelhando o céu'],['brilho','Pronto pra entregar'],['caminhao','Caminhão limpinho'],['iveco','Baú também entra no galpão'],['van-ducato','Vans e utilitários'],['mecanica-suv','Troca de óleo com o capô aberto'],['mecanica-fox','Limpeza por baixo'],['utilitario','Utilitário na lavagem'],['fachada-noite','A rua do Flex à noite']];
 const t=document.getElementById('track');
 t.innerHTML=G.map(g=>`<figure><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
 const step=d=>{const f=t.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:300;t.scrollBy({left:d*w,behavior:'smooth'})};
